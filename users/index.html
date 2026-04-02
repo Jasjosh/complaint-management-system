@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CMS | User Login</title>
+</head>
+
+<body>
+
+    <main>
+        <section>
+            <form name="login" method="post">
+                <h2>Sign In Now</h2>
+
+                <div>
+                    <input type="email" name="username" placeholder="Email" required autofocus>
+                </div>
+                
+                <br>
+                
+                <div>
+                    <input type="password" name="password" placeholder="Password" required>
+                </div>
+
+                <div>
+                    <a href="#forgot-password">Forgot Password?</a>
+                </div>
+
+                <br>
+
+                <button name="submit" type="submit">SIGN IN</button>
+            </form>
+
+            <hr>
+
+            <div>
+                <p>Don't have an account yet?</p>
+                <a href="registration.php">Create an account</a>
+            </div>
+        </section>
+
+        <section id="forgot-password">
+            <form name="forgot" method="post">
+                <h3>Forgot Password?</h3>
+                <p>Enter your details below to reset your password.</p>
+
+                <div>
+                    <input type="email" name="email" placeholder="Email" required>
+                </div>
+                <br>
+                <div>
+                    <input type="text" name="contact" placeholder="Contact No" required>
+                </div>
+                <br>
+                <div>
+                    <input type="password" name="password" placeholder="New Password" required>
+                </div>
+                <br>
+                <div>
+                    <input type="password" name="confirmpassword" placeholder="Confirm Password" required>
+                </div>
+
+                <br>
+
+                <div>
+                    <button type="button">Cancel</button>
+                    <button type="submit" name="change">Submit</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+</body>
+</html>

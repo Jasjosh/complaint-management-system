@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CMS | User Profile</title>
+</head>
+
+<body>
+
+    <header>
+        </header>
+
+    <aside>
+        </aside>
+
+    <main>
+        <section>
+            <h3>Profile Info</h3>
+            
+            <section>
+                <h4>User Profile</h4>
+                <p>Last Updated at: </p>
+
+                <form method="post" name="profile">
+                    
+                    <div>
+                        <label>Full Name</label>
+                        <input type="text" name="fullname" required>
+                        
+                        <label>User Email</label>
+                        <input type="email" name="useremail" readonly>
+                    </div>
+
+                    <div>
+                        <label>Contact</label>
+                        <input type="text" name="contactno" required>
+                        
+                        <label>Address</label>
+                        <textarea name="address" required></textarea>
+                    </div>
+
+                    <div>
+                        <label>State</label>
+                        <select name="state" required>
+                            <option value="">Select State</option>
+                            </select>
+                        
+                        <label>Country</label>
+                        <input type="text" name="country" required>
+                    </div>
+
+                    <div>
+                        <label>Pincode</label>
+                        <input type="text" name="pincode" maxlength="6" required>
+                        
+                        <label>Reg Date</label>
+                        <input type="text" name="regdate" readonly>
+                    </div>
+
+                    <br>
+
+                    <div>
+                        <button type="submit" name="submit">Submit</button>
+                    </div>
+
+                </form>
+            </section>
+        </section>
+    </main>
+
+    <footer>
+        </footer>
+
+</body>
+</html>

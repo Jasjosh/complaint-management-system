@@ -4,70 +4,91 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CMS | User Login</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
 </head>
 
 <body>
 
-    <main>
-        <section>
-            <form name="login" method="post">
-                <h2>Sign In Now</h2>
+    <header class="site-header">
+        <nav class="site-nav" aria-label="Primary">
+            <a class="site-brand" href="../index.html">Complaint Management</a>
+            <ul>
+                <li><a href="index.html" aria-current="page">User login</a></li>
+                <li><a href="registration.html">Register</a></li>
+                <li><a href="../admin/index.html">Admin</a></li>
+            </ul>
+        </nav>
+    </header>
 
-                <div>
-                    <input type="email" name="username" placeholder="Email" required autofocus>
-                </div>
-                
-                <br>
-                
-                <div>
-                    <input type="password" name="password" placeholder="Password" required>
-                </div>
+    <main class="auth-page">
+        <section class="content-narrow auth-panel">
+            <div class="auth-card">
+                <header class="auth-header">
+                    <h1 class="auth-title">Sign in</h1>
+                    <p class="auth-lead">Welcome back. Use your email and password to continue.</p>
+                </header>
 
-                <div>
-                    <a href="#forgot-password">Forgot Password?</a>
-                </div>
+                <form class="auth-form" name="login" method="post">
+                    <div class="field">
+                        <label for="login-email">Email</label>
+                        <input id="login-email" type="email" name="username" placeholder="you@example.com" required autofocus autocomplete="email">
+                    </div>
 
-                <br>
+                    <div class="field">
+                        <label for="login-password">Password</label>
+                        <input id="login-password" type="password" name="password" placeholder="••••••••" required autocomplete="current-password">
+                    </div>
 
-                <button name="submit" type="submit">SIGN IN</button>
-            </form>
+                    <div class="field field--inline">
+                        <a href="#forgot-password">Forgot password?</a>
+                    </div>
 
-            <hr>
+                    <div class="field field--actions">
+                        <button name="submit" type="submit">Sign in</button>
+                    </div>
+                </form>
 
-            <div>
-                <p>Don't have an account yet?</p>
-                <a href="registration.php">Create an account</a>
+                <footer class="auth-switch">
+                    <p>Don't have an account yet?</p>
+                    <a href="registration.html">Create an account</a>
+                </footer>
             </div>
         </section>
 
-        <section id="forgot-password">
-            <form name="forgot" method="post">
-                <h3>Forgot Password?</h3>
-                <p>Enter your details below to reset your password.</p>
+        <section class="content-narrow auth-panel auth-panel--secondary" id="forgot-password">
+            <div class="auth-card">
+                <header class="auth-header">
+                    <h2 class="auth-title">Reset password</h2>
+                    <p class="auth-lead">Enter your details below. We'll help you set a new password.</p>
+                </header>
 
-                <div>
-                    <input type="email" name="email" placeholder="Email" required>
-                </div>
-                <br>
-                <div>
-                    <input type="text" name="contact" placeholder="Contact No" required>
-                </div>
-                <br>
-                <div>
-                    <input type="password" name="password" placeholder="New Password" required>
-                </div>
-                <br>
-                <div>
-                    <input type="password" name="confirmpassword" placeholder="Confirm Password" required>
-                </div>
+                <form class="auth-form" name="forgot" method="post">
+                    <div class="field">
+                        <label for="forgot-email">Email</label>
+                        <input id="forgot-email" type="email" name="email" placeholder="you@example.com" required autocomplete="email">
+                    </div>
 
-                <br>
+                    <div class="field">
+                        <label for="forgot-contact">Contact number</label>
+                        <input id="forgot-contact" type="text" name="contact" placeholder="Phone number" required inputmode="tel" autocomplete="tel">
+                    </div>
 
-                <div>
-                    <button type="button">Cancel</button>
-                    <button type="submit" name="change">Submit</button>
-                </div>
-            </form>
+                    <div class="field">
+                        <label for="forgot-new">New password</label>
+                        <input id="forgot-new" type="password" name="password" placeholder="New password" required autocomplete="new-password">
+                    </div>
+
+                    <div class="field">
+                        <label for="forgot-confirm">Confirm password</label>
+                        <input id="forgot-confirm" type="password" name="confirmpassword" placeholder="Confirm password" required autocomplete="new-password">
+                    </div>
+
+                    <div class="field field--actions field--actions-split">
+                        <button type="button" class="secondary-btn">Cancel</button>
+                        <button type="submit" name="change">Submit</button>
+                    </div>
+                </form>
+            </div>
         </section>
     </main>
 

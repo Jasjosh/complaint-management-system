@@ -1,90 +1,146 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CMS | Complaint Details</title>
-    <link rel="stylesheet" href="../assets/css/styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CMS · Complaint Details</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
 </head>
+<body class="page-user">
 
-<body>
+  <script src="../assets/js/session-user.js"></script>
 
-    <header>
-        </header>
+  <header class="topbar">
+    <a class="topbar__brand" href="dashboard.html"><span class="topbar__brand-dot"></span>CMS · Portal</a>
+    <div class="topbar__right">
+      <div class="topbar__admin"><span id="topbar-name">User</span><div class="topbar__avatar" id="topbar-avatar">U</div></div>
+      <button class="topbar__signout" id="signout-btn">Sign out</button>
+    </div>
+  </header>
 
-    <aside>
-        </aside>
+  <aside class="sidebar">
+    <span class="sidebar__section-label">Menu</span>
+    <a class="sidebar__link" href="dashboard.html">
+      <span class="sidebar__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></span>
+      <span>Dashboard</span>
+    </a>
+    <a class="sidebar__link" href="register-complaint.html">
+      <span class="sidebar__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="7"/><line x1="8" y1="5" x2="8" y2="11"/><line x1="5" y1="8" x2="11" y2="8"/></svg></span>
+      <span>File Complaint</span>
+    </a>
+    <a class="sidebar__link active" href="complaint-history.html">
+      <span class="sidebar__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8a7 7 0 1014 0H1z"/><polyline points="8,4 8,8 10,10"/></svg></span>
+      <span>My Complaints</span>
+    </a>
+    <span class="sidebar__section-label">Account</span>
+    <a class="sidebar__link" href="profile.html">
+      <span class="sidebar__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="6" r="3"/><path d="M2 14c0-3.5 2.5-6 6-6s6 2.5 6 6"/></svg></span>
+      <span>My Profile</span>
+    </a>
+    <a class="sidebar__link" href="change-password.html">
+      <span class="sidebar__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="10" height="8" rx="1"/><path d="M5 7V5a3 3 0 016 0v2"/></svg></span>
+      <span>Change Password</span>
+    </a>
+  </aside>
 
-    <main>
-        <section>
-            <h1>Complaint Details</h1>
-            <hr>
+  <main class="page-area">
+    <div class="page-header">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="dashboard.html">Dashboard</a>
+        <span class="breadcrumb__sep">›</span>
+        <a href="complaint-history.html">My Complaints</a>
+        <span class="breadcrumb__sep">›</span>
+        <span class="breadcrumb__current">Complaint #1005</span>
+      </nav>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+        <div>
+          <h1 class="page-title">Complaint #1005</h1>
+          <p class="page-subtitle">Filed on 2026-04-05 · <span class="badge badge--new">New</span></p>
+        </div>
+        <a class="btn btn--secondary" href="complaint-history.html">← Back</a>
+      </div>
+    </div>
 
-            <section>
-                <div>
-                    <strong>Complaint Number:</strong>
-                    <span></span>
-                </div>
-                <div>
-                    <strong>Reg. Date:</strong>
-                    <span></span>
-                </div>
-                <div>
-                    <strong>Category:</strong>
-                    <span></span>
-                </div>
-                <div>
-                    <strong>Sub Category:</strong>
-                    <span></span>
-                </div>
-                <div>
-                    <strong>Complaint Type:</strong>
-                    <span></span>
-                </div>
-                <div>
-                    <strong>State:</strong>
-                    <span></span>
-                </div>
-                <div>
-                    <strong>Nature of Complaint:</strong>
-                    <span></span>
-                </div>
-                <div>
-                    <strong>File:</strong>
-                    <span><a href="#">View File</a></span>
-                </div>
-                <div>
-                    <strong>Complaint Details:</strong>
-                    <p></p>
-                </div>
-            </section>
+    <div class="detail-card" style="margin-bottom:1.5rem">
+      <div class="detail-card__section">
+        <p class="detail-card__section-title">Complaint Information</p>
+        <div class="detail-grid">
+          <div><div class="detail-item__label">Complaint No.</div><div class="detail-item__value" style="font-family:var(--font-mono)">#1005</div></div>
+          <div><div class="detail-item__label">Registration Date</div><div class="detail-item__value">2026-04-05</div></div>
+          <div><div class="detail-item__label">Category</div><div class="detail-item__value">Technical</div></div>
+          <div><div class="detail-item__label">Sub-Category</div><div class="detail-item__value">Hardware</div></div>
+          <div><div class="detail-item__label">Complaint Type</div><div class="detail-item__value">Complaint</div></div>
+          <div><div class="detail-item__label">State</div><div class="detail-item__value">Metro Manila</div></div>
+          <div><div class="detail-item__label">Nature of Complaint</div><div class="detail-item__value">Faulty Equipment</div></div>
+          <div><div class="detail-item__label">Status</div><div class="detail-item__value"><span class="badge badge--new">New</span></div></div>
+        </div>
+      </div>
 
-            <section>
-                <h3>Remarks</h3>
-                <article>
-                    <strong>Remark:</strong>
-                    <span></span>
-                    <strong>Remark Date:</strong>
-                    <span></span>
-                </article>
-                <div>
-                    <strong>Status:</strong>
-                    <span></span>
-                </div>
-            </section>
+      <div class="detail-card__section">
+        <p class="detail-card__section-title">Complaint Details</p>
+        <p style="font-size:0.9rem;line-height:1.7;margin:0;color:var(--color-text)">
+          The equipment assigned to my workstation has been malfunctioning for the past two weeks. Despite multiple restart attempts, the hardware consistently fails to respond. This has significantly impacted my daily productivity and ability to meet project deadlines.
+        </p>
+      </div>
 
-            <section>
-                <div>
-                    <strong>Final Status:</strong>
-                    <span></span>
-                </div>
-            </section>
+      <div class="detail-card__section">
+        <p class="detail-card__section-title">Attached Document</p>
+        <a class="btn btn--secondary btn--sm" href="#">📎 View Attachment</a>
+      </div>
 
-        </section>
-    </main>
+      <div class="detail-card__section">
+        <p class="detail-card__section-title">Final Status</p>
+        <span class="badge badge--new">Pending Review</span>
+      </div>
+    </div>
 
-    <footer>
-        </footer>
+    <!-- Remarks timeline -->
+    <div class="panel">
+      <div class="panel__header">
+        <h2 class="panel__title">Admin Remarks</h2>
+      </div>
+      <div style="padding:1.25rem 1.5rem">
+        <div class="remark-thread">
+          <div class="remark-item">
+            <div class="remark-dot"></div>
+            <div class="remark-body">
+              <div class="remark-meta">2026-04-05 · System</div>
+              <div class="remark-text">Complaint received and logged. Awaiting admin review.</div>
+            </div>
+          </div>
+          <div class="remark-item">
+            <div class="remark-dot" style="background:var(--color-warning)"></div>
+            <div class="remark-body">
+              <div class="remark-meta">2026-04-05 · Administrator</div>
+              <div class="remark-text">Complaint has been acknowledged. A technician will be assigned within 24 hours.</div>
+            </div>
+          </div>
+        </div>
 
+        <div style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--color-border)">
+          <p style="font-size:0.8rem;color:var(--color-text-muted);margin:0">
+            No further remarks yet. You will be notified when your complaint status changes.
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">© 2026 Complaint Management System</footer>
+  <div id="toast-stack" class="toast-stack"></div>
+
+  <script src="../assets/js/user-shell.js"></script>
+  <script>
+    (function () {
+      try {
+        var s = JSON.parse(sessionStorage.getItem("cms_user_session_v1") || "{}");
+        if (s.name) {
+          document.getElementById("topbar-name").textContent = s.name;
+          var initials = s.name.split(" ").map(function(w){return w[0];}).slice(0,2).join("").toUpperCase();
+          document.getElementById("topbar-avatar").textContent = initials;
+        }
+      } catch(e){}
+    })();
+  </script>
 </body>
 </html>

@@ -1,66 +1,81 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CMS | User Registration</title>
-    <link rel="stylesheet" href="../assets/css/styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CMS · Create Account</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
 </head>
+<body class="page-auth">
 
-<body>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Primary">
+      <a class="site-brand" href="../index.html">Complaint Management</a>
+      <ul>
+        <li><a href="index.html">Sign In</a></li>
+        <li><a href="registration.html" aria-current="page">Register</a></li>
+        <li><a href="../admin/index.html">Admin</a></li>
+      </ul>
+    </nav>
+  </header>
 
-    <header class="site-header">
-        <nav class="site-nav" aria-label="Primary">
-            <a class="site-brand" href="../index.html">Complaint Management</a>
-            <ul>
-                <li><a href="index.html">User login</a></li>
-                <li><a href="registration.html" aria-current="page">Register</a></li>
-                <li><a href="../admin/index.html">Admin</a></li>
-            </ul>
-        </nav>
-    </header>
+  <main class="auth-page">
+    <section class="auth-panel content-narrow" aria-labelledby="register-heading">
+      <div class="auth-card">
+        <header class="auth-header">
+          <h1 class="auth-title" id="register-heading">Create account</h1>
+          <p class="auth-lead">Register to submit and track your complaints online.</p>
+        </header>
 
-    <main class="auth-page">
-        <section class="content-narrow auth-panel">
-            <div class="auth-card">
-                <header class="auth-header">
-                    <h1 class="auth-title">Create account</h1>
-                    <p class="auth-lead">Register to submit complaints and track them in one place.</p>
-                </header>
+        <div id="register-alert" class="form-alert form-alert--error" hidden role="alert"></div>
 
-                <form class="auth-form" method="post">
-                    <div class="field">
-                        <label for="reg-name">Full name</label>
-                        <input id="reg-name" type="text" name="fullname" placeholder="Your full name" required autofocus autocomplete="name">
-                    </div>
+        <form class="auth-form" id="user-register-form" method="post" novalidate>
+          <div class="field">
+            <label for="reg-name">Full name <span style="color:var(--color-danger)">*</span></label>
+            <input id="reg-name" type="text" name="fullname" autocomplete="name" required minlength="2">
+            <span class="field-error" hidden></span>
+          </div>
 
-                    <div class="field">
-                        <label for="reg-email">Email</label>
-                        <input id="reg-email" type="email" name="email" placeholder="you@example.com" required autocomplete="email">
-                    </div>
+          <div class="field">
+            <label for="reg-email">Email <span style="color:var(--color-danger)">*</span></label>
+            <input id="reg-email" type="email" name="email" autocomplete="email" required>
+            <span class="field-error" hidden></span>
+          </div>
 
-                    <div class="field">
-                        <label for="reg-password">Password</label>
-                        <input id="reg-password" type="password" name="password" placeholder="Create a password" required autocomplete="new-password">
-                    </div>
+          <div class="field">
+            <label for="reg-contact">Contact number <span style="color:var(--color-danger)">*</span></label>
+            <input id="reg-contact" type="tel" name="contactno" maxlength="15" inputmode="numeric" autocomplete="tel" required placeholder="e.g. 09171234567">
+            <span class="field-error" hidden></span>
+          </div>
 
-                    <div class="field">
-                        <label for="reg-contact">Contact number</label>
-                        <input id="reg-contact" type="text" name="contactno" maxlength="10" placeholder="Mobile number" required inputmode="numeric" autocomplete="tel">
-                    </div>
-
-                    <div class="field field--actions">
-                        <button type="submit" name="submit" id="submit">Create account</button>
-                    </div>
-                </form>
-
-                <footer class="auth-switch">
-                    <p>Already registered?</p>
-                    <a href="index.html">Sign in</a>
-                </footer>
+          <div class="field">
+            <label for="reg-password">Password <span style="color:var(--color-danger)">*</span></label>
+            <div class="input-password">
+              <input id="reg-password" type="password" name="password" autocomplete="new-password" required aria-describedby="reg-password-strength">
+              <button type="button" class="password-toggle" aria-pressed="false" aria-label="Show password">Show</button>
             </div>
-        </section>
-    </main>
+            <div id="reg-password-strength" class="password-strength" data-level="0" aria-live="polite">
+              <div class="password-strength__track"><span class="password-strength__fill"></span></div>
+              <p class="password-strength__label"></p>
+            </div>
+            <p class="field-hint" style="font-size:0.78rem;color:var(--color-text-muted);margin:0.3rem 0 0">Use at least 8 characters with upper/lower case, a number, and a symbol.</p>
+          </div>
 
+          <div class="field field--actions">
+            <button type="submit" class="btn btn--primary" style="width:100%">Create account</button>
+          </div>
+        </form>
+
+        <footer class="auth-switch">
+          <p>Already registered? <a href="index.html">Sign in</a></p>
+          <a href="../index.html" class="btn btn--ghost-white" style="width:100%">← Back to Homepage</a>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">© 2026 Complaint Management System</footer>
+
+  <script src="../assets/js/auth-app.js" defer></script>
 </body>
 </html>

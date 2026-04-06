@@ -1,95 +1,234 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin | Complaint Details</title>
-    <link rel="stylesheet" href="../assets/css/styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CMS · Complaint Details</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
 </head>
-<body>
+<body class="page-admin">
 
-    <header>
-        </header>
+  <header class="topbar">
+    <a class="topbar__brand" href="dashboard.html"><span class="topbar__brand-dot"></span>CMS · Admin</a>
+    <div class="topbar__right">
+      <div class="topbar__admin"><span>Administrator</span><div class="topbar__avatar">AD</div></div>
+      <button class="topbar__signout" id="signout-btn">Sign out</button>
+    </div>
+  </header>
 
-    <main>
-        <nav>
-            </nav>
+  <aside class="sidebar">
+    <span class="sidebar__section-label">Overview</span>
+    <a class="sidebar__link" href="dashboard.html">
+      <span class="sidebar__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></span>
+      <span>Dashboard</span>
+    </a>
+    <span class="sidebar__section-label">Complaints</span>
+    <a class="sidebar__link active" href="notprocess-complaint.html">
+      <span class="sidebar__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="7"/><line x1="8" y1="5" x2="8" y2="8"/><circle cx="8" cy="11" r="0.5" fill="currentColor"/></svg></span>
+      <span>New</span><span class="sidebar__badge">3</span>
+    </a>
+    <a class="sidebar__link" href="inprocess-complaint.html">
+      <span class="sidebar__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,8 6,12 14,4"/></svg></span>
+      <span>In Process</span>
+    </a>
+    <a class="sidebar__link" href="closed-complaint.html">
+      <span class="sidebar__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="12" height="12" rx="2"/><polyline points="5,8 7,10 11,6"/></svg></span>
+      <span>Closed</span>
+    </a>
+    <span class="sidebar__section-label">Manage</span>
+    <a class="sidebar__link" href="category.html">
+      <span class="sidebar__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="1" y="9" width="6" height="6" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="12" y1="9" x2="12" y2="15"/></svg></span>
+      <span>Categories</span>
+    </a>
+    <a class="sidebar__link" href="manage-users.html">
+      <span class="sidebar__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="3"/><path d="M1 14c0-3 2.5-5 5-5s5 2 5 5"/></svg></span>
+      <span>Users</span>
+    </a>
+    <span class="sidebar__section-label">Account</span>
+    <a class="sidebar__link" href="change-password.html">
+      <span class="sidebar__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="10" height="8" rx="1"/><path d="M5 7V5a3 3 0 016 0v2"/></svg></span>
+      <span>Change Password</span>
+    </a>
+  </aside>
 
-        <section>
-            <header>
-                <h3>Complaint Details</h3>
-            </header>
+  <main class="page-area">
+    <div class="page-header">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="dashboard.html">Dashboard</a>
+        <span class="breadcrumb__sep">›</span>
+        <a href="notprocess-complaint.html">New Complaints</a>
+        <span class="breadcrumb__sep">›</span>
+        <span class="breadcrumb__current">Complaint #1005</span>
+      </nav>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+        <div>
+          <h1 class="page-title">Complaint #1005</h1>
+          <p class="page-subtitle">Submitted by Maria Santos · 2026-04-05</p>
+        </div>
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+          <button class="btn btn--primary" onclick="openModal('action-modal')">Take Action</button>
+          <button class="btn btn--secondary" onclick="openModal('user-modal')">View User Profile</button>
+          <a class="btn btn--secondary" href="notprocess-complaint.html">← Back</a>
+        </div>
+      </div>
+    </div>
 
-            <table border="1">
-                <tbody>
-                    <tr>
-                        <td><b>Complaint Number</b></td>
-                        <td>12345</td>
-                        <td><b>Complainant Name</b></td>
-                        <td>John Doe</td>
-                        <td><b>Reg Date</b></td>
-                        <td>2026-04-02</td>
-                    </tr>
+    <div class="detail-card">
+      <!-- Section 1: Identifiers -->
+      <div class="detail-card__section">
+        <p class="detail-card__section-title">Complaint Information</p>
+        <div class="detail-grid">
+          <div>
+            <div class="detail-item__label">Complaint Number</div>
+            <div class="detail-item__value" style="font-family:var(--font-mono)">#1005</div>
+          </div>
+          <div>
+            <div class="detail-item__label">Complainant Name</div>
+            <div class="detail-item__value">Maria Santos</div>
+          </div>
+          <div>
+            <div class="detail-item__label">Registration Date</div>
+            <div class="detail-item__value">2026-04-05</div>
+          </div>
+          <div>
+            <div class="detail-item__label">Status</div>
+            <div class="detail-item__value"><span class="badge badge--new">New</span></div>
+          </div>
+        </div>
+      </div>
 
-                    <tr>
-                        <td><b>Category</b></td>
-                        <td>Technical</td>
-                        <td><b>SubCategory</b></td>
-                        <td>Hardware</td>
-                        <td><b>Complaint Type</b></td>
-                        <td>Urgent</td>
-                    </tr>
+      <!-- Section 2: Classification -->
+      <div class="detail-card__section">
+        <p class="detail-card__section-title">Classification</p>
+        <div class="detail-grid">
+          <div>
+            <div class="detail-item__label">Category</div>
+            <div class="detail-item__value">Technical</div>
+          </div>
+          <div>
+            <div class="detail-item__label">Sub-Category</div>
+            <div class="detail-item__value">Hardware</div>
+          </div>
+          <div>
+            <div class="detail-item__label">Complaint Type</div>
+            <div class="detail-item__value">Urgent</div>
+          </div>
+          <div>
+            <div class="detail-item__label">Nature of Complaint</div>
+            <div class="detail-item__value">Faulty Equipment</div>
+          </div>
+          <div>
+            <div class="detail-item__label">State</div>
+            <div class="detail-item__value">California</div>
+          </div>
+        </div>
+      </div>
 
-                    <tr>
-                        <td><b>State</b></td>
-                        <td>California</td>
-                        <td><b>Nature of Complaint</b></td>
-                        <td colspan="3">Faulty Equipment</td>
-                    </tr>
+      <!-- Section 3: Details -->
+      <div class="detail-card__section">
+        <p class="detail-card__section-title">Complaint Details</p>
+        <p style="font-size:0.9rem;color:var(--color-text);line-height:1.7;margin:0">
+          The complainant reports persistent hardware failure affecting daily operations. The issue has been present for two weeks and has not resolved despite restart attempts. Detailed documentation and logs are attached.
+        </p>
+      </div>
 
-                    <tr>
-                        <td><b>Complaint Details</b></td>
-                        <td colspan="5">Detailed description of the issue goes here.</td>
-                    </tr>
+      <!-- Section 4: Attachment -->
+      <div class="detail-card__section">
+        <p class="detail-card__section-title">Attached File</p>
+        <a class="btn btn--secondary btn--sm" href="#">📎 View Attachment</a>
+      </div>
 
-                    <tr>
-                        <td><b>File (if any)</b></td>
-                        <td colspan="5">
-                            <a href="#">View File</a>
-                        </td>
-                    </tr>
+      <!-- Section 5: Remarks -->
+      <div class="detail-card__section">
+        <p class="detail-card__section-title">Remarks &amp; Resolution</p>
+        <div class="detail-grid">
+          <div>
+            <div class="detail-item__label">Remark</div>
+            <div class="detail-item__value">Investigation started. Assigned to tech team.</div>
+          </div>
+          <div>
+            <div class="detail-item__label">Remark Date</div>
+            <div class="detail-item__value">2026-04-05</div>
+          </div>
+          <div>
+            <div class="detail-item__label">Final Status</div>
+            <div class="detail-item__value"><span class="badge badge--process">In Process</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
 
-                    <tr>
-                        <td><b>Remark</b></td>
-                        <td colspan="5">Investigation started. <b>Remark Date: 2026-04-02</b></td>
-                    </tr>
+  <footer class="site-footer">© 2026 Complaint Management System</footer>
+  <div id="toast-stack" class="toast-stack"></div>
 
-                    <tr>
-                        <td><b>Status</b></td>
-                        <td colspan="5">In Progress</td>
-                    </tr>
+  <!-- Action Modal -->
+  <div class="modal-overlay" id="action-modal" role="dialog" aria-modal="true" aria-labelledby="action-modal-title">
+    <div class="modal">
+      <div class="modal__header">
+        <h2 class="modal__title" id="action-modal-title">Take Action</h2>
+        <button class="modal__close" onclick="closeModal('action-modal')" aria-label="Close">×</button>
+      </div>
+      <div class="modal__body">
+        <div class="form-group" style="margin-bottom:1rem">
+          <label for="action-status">Update Status</label>
+          <select id="action-status">
+            <option value="new">New</option>
+            <option value="inprocess" selected>In Process</option>
+            <option value="closed">Closed</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:1.25rem">
+          <label for="action-remark">Remark</label>
+          <textarea id="action-remark" rows="4" placeholder="Enter your action remark…"></textarea>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn--primary" onclick="submitAction()">Save Action</button>
+          <button class="btn btn--secondary" onclick="closeModal('action-modal')">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-                    <tr>
-                        <td><b>Final Status</b></td>
-                        <td colspan="5">Closed</td>
-                    </tr>
+  <!-- User Profile Modal -->
+  <div class="modal-overlay" id="user-modal" role="dialog" aria-modal="true" aria-labelledby="user-modal-title">
+    <div class="modal">
+      <div class="modal__header">
+        <h2 class="modal__title" id="user-modal-title">User Profile</h2>
+        <button class="modal__close" onclick="closeModal('user-modal')" aria-label="Close">×</button>
+      </div>
+      <div class="modal__body">
+        <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:1px solid var(--color-border)">
+          <div style="width:48px;height:48px;border-radius:50%;background:var(--color-accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem;flex-shrink:0">MS</div>
+          <div>
+            <div style="font-weight:700;font-size:1rem">Maria Santos</div>
+            <div style="font-size:0.85rem;color:var(--color-text-muted)">maria.santos@example.com</div>
+          </div>
+        </div>
+        <div class="detail-grid" style="gap:0.75rem">
+          <div><div class="detail-item__label">Contact No.</div><div class="detail-item__value">+1 (555) 234-5678</div></div>
+          <div><div class="detail-item__label">Registered</div><div class="detail-item__value">2026-04-05</div></div>
+          <div><div class="detail-item__label">Address</div><div class="detail-item__value">45 Sunset Blvd</div></div>
+          <div><div class="detail-item__label">State</div><div class="detail-item__value">California</div></div>
+          <div><div class="detail-item__label">Country</div><div class="detail-item__value">USA</div></div>
+          <div><div class="detail-item__label">Status</div><div class="detail-item__value"><span class="badge badge--active">Active</span></div></div>
+        </div>
+        <div style="margin-top:1.25rem">
+          <button class="btn btn--secondary btn--sm" onclick="closeModal('user-modal')">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-                    <tr>
-                        <td><b>Action</b></td>
-                        <td>
-                            <button type="button">Take Action</button>
-                        </td>
-                        <td colspan="4">
-                            <button type="button">View User Details</button>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
-    </main>
-
-    <footer>
-        </footer>
-
+  <script src="../assets/js/admin-shell.js"></script>
+  <script>
+    function submitAction() {
+      var status = document.getElementById("action-status").value;
+      var remark = document.getElementById("action-remark").value.trim();
+      if (!remark) { showToast("Please enter a remark.", "error"); return; }
+      closeModal("action-modal");
+      showToast("Action saved successfully.", "success");
+    }
+  </script>
 </body>
 </html>

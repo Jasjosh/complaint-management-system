@@ -1,56 +1,199 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin | Manage Users</title>
-    <link rel="stylesheet" href="../assets/css/styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CMS · Manage Users</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
 </head>
-<body>
+<body class="page-admin">
 
-    <header>
-        </header>
+  <header class="topbar">
+    <a class="topbar__brand" href="dashboard.html"><span class="topbar__brand-dot"></span>CMS · Admin</a>
+    <div class="topbar__right">
+      <div class="topbar__admin"><span>Administrator</span><div class="topbar__avatar">AD</div></div>
+      <button class="topbar__signout" id="signout-btn">Sign out</button>
+    </div>
+  </header>
 
-    <main>
-        <nav>
-            </nav>
+  <aside class="sidebar">
+    <span class="sidebar__section-label">Overview</span>
+    <a class="sidebar__link" href="dashboard.html">
+      <span class="sidebar__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></span>
+      <span>Dashboard</span>
+    </a>
+    <span class="sidebar__section-label">Complaints</span>
+    <a class="sidebar__link" href="notprocess-complaint.html">
+      <span class="sidebar__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="7"/><line x1="8" y1="5" x2="8" y2="8"/><circle cx="8" cy="11" r="0.5" fill="currentColor"/></svg></span>
+      <span>New</span><span class="sidebar__badge">3</span>
+    </a>
+    <a class="sidebar__link" href="inprocess-complaint.html">
+      <span class="sidebar__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,8 6,12 14,4"/></svg></span>
+      <span>In Process</span>
+    </a>
+    <a class="sidebar__link" href="closed-complaint.html">
+      <span class="sidebar__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="12" height="12" rx="2"/><polyline points="5,8 7,10 11,6"/></svg></span>
+      <span>Closed</span>
+    </a>
+    <span class="sidebar__section-label">Manage</span>
+    <a class="sidebar__link" href="category.html">
+      <span class="sidebar__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="1" y="9" width="6" height="6" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="12" y1="9" x2="12" y2="15"/></svg></span>
+      <span>Categories</span>
+    </a>
+    <a class="sidebar__link active" href="manage-users.html">
+      <span class="sidebar__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="3"/><path d="M1 14c0-3 2.5-5 5-5s5 2 5 5"/></svg></span>
+      <span>Users</span>
+    </a>
+    <span class="sidebar__section-label">Account</span>
+    <a class="sidebar__link" href="change-password.html">
+      <span class="sidebar__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="10" height="8" rx="1"/><path d="M5 7V5a3 3 0 016 0v2"/></svg></span>
+      <span>Change Password</span>
+    </a>
+  </aside>
 
-        <section>
-            <header>
-                <h3>Manage Users</h3>
-            </header>
+  <main class="page-area">
+    <div class="page-header">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="dashboard.html">Dashboard</a>
+        <span class="breadcrumb__sep">›</span>
+        <span class="breadcrumb__current">Manage Users</span>
+      </nav>
+      <h1 class="page-title">Manage Users</h1>
+      <p class="page-subtitle">View and manage all registered complainants.</p>
+    </div>
 
-            <div>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>Name</th>
-                            <th>Email</th>
-                            <th>Contact no</th>
-                            <th>Reg. Date</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td>John Doe</td>
-                            <td>johndoe@example.com</td>
-                            <td>1234567890</td>
-                            <td>2026-04-02</td>
-                            <td>
-                                <button type="button">View Details</button>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
-    </main>
+    <div class="panel">
+      <div class="panel__header">
+        <h2 class="panel__title">Registered Users</h2>
+        <span class="panel__count" id="row-count">5 records</span>
+      </div>
+      <div class="panel__toolbar">
+        <div class="search-wrap">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="6.5" cy="6.5" r="4.5"/><line x1="10.5" y1="10.5" x2="14" y2="14"/></svg>
+          <input class="search-input" id="tbl-search" type="search" placeholder="Search by name or email…" aria-label="Search">
+        </div>
+      </div>
+      <table class="data-table" aria-label="Registered users">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Contact No.</th>
+            <th>Complaints</th>
+            <th>Reg. Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="tbl-body">
+          <tr>
+            <td class="col-id">1</td>
+            <td><strong>John Doe</strong></td>
+            <td class="text-sm text-muted">johndoe@example.com</td>
+            <td class="col-date">1234567890</td>
+            <td><span class="badge badge--new">2</span></td>
+            <td class="col-date">2026-04-02</td>
+            <td><button class="btn btn--secondary btn--sm" onclick="openUserModal('John Doe','johndoe@example.com','1234567890','123 Main St','California','USA','90210','2026-04-02','Active')">View Profile</button></td>
+          </tr>
+          <tr>
+            <td class="col-id">2</td>
+            <td><strong>Maria Santos</strong></td>
+            <td class="text-sm text-muted">maria.santos@example.com</td>
+            <td class="col-date">5559876543</td>
+            <td><span class="badge badge--new">1</span></td>
+            <td class="col-date">2026-04-05</td>
+            <td><button class="btn btn--secondary btn--sm" onclick="openUserModal('Maria Santos','maria.santos@example.com','5559876543','45 Sunset Blvd','California','USA','90210','2026-04-05','Active')">View Profile</button></td>
+          </tr>
+          <tr>
+            <td class="col-id">3</td>
+            <td><strong>J. Smith</strong></td>
+            <td class="text-sm text-muted">jsmith@example.com</td>
+            <td class="col-date">5551234567</td>
+            <td><span class="badge badge--process">1</span></td>
+            <td class="col-date">2026-04-02</td>
+            <td><button class="btn btn--secondary btn--sm" onclick="openUserModal('J. Smith','jsmith@example.com','5551234567','78 Oak Ave','Texas','USA','78201','2026-04-02','Active')">View Profile</button></td>
+          </tr>
+          <tr>
+            <td class="col-id">4</td>
+            <td><strong>Alice Johnson</strong></td>
+            <td class="text-sm text-muted">alice.j@example.com</td>
+            <td class="col-date">5554321098</td>
+            <td><span class="badge badge--new">1</span></td>
+            <td class="col-date">2026-04-02</td>
+            <td><button class="btn btn--secondary btn--sm" onclick="openUserModal('Alice Johnson','alice.j@example.com','5554321098','12 Maple Rd','New York','USA','10001','2026-04-02','Active')">View Profile</button></td>
+          </tr>
+          <tr>
+            <td class="col-id">5</td>
+            <td><strong>Carlos Reyes</strong></td>
+            <td class="text-sm text-muted">carlos.reyes@example.com</td>
+            <td class="col-date">5557654321</td>
+            <td><span class="badge badge--new">1</span></td>
+            <td class="col-date">2026-04-04</td>
+            <td><button class="btn btn--secondary btn--sm" onclick="openUserModal('Carlos Reyes','carlos.reyes@example.com','5557654321','900 Riviera Ln','Florida','USA','33101','2026-04-04','Active')">View Profile</button></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="pagination">
+        <span>Showing 5 of 5 results</span>
+        <div class="pagination__btns">
+          <button class="pagination__btn" disabled>← Prev</button>
+          <button class="pagination__btn active">1</button>
+          <button class="pagination__btn" disabled>Next →</button>
+        </div>
+      </div>
+    </div>
+  </main>
 
-    <footer>
-        </footer>
+  <footer class="site-footer">© 2026 Complaint Management System</footer>
+  <div id="toast-stack" class="toast-stack"></div>
 
+  <!-- User Profile Modal -->
+  <div class="modal-overlay" id="user-modal" role="dialog" aria-modal="true" aria-labelledby="user-modal-title">
+    <div class="modal">
+      <div class="modal__header">
+        <h2 class="modal__title" id="user-modal-title">User Profile</h2>
+        <button class="modal__close" onclick="closeModal('user-modal')" aria-label="Close">×</button>
+      </div>
+      <div class="modal__body">
+        <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:1px solid var(--color-border)">
+          <div id="user-avatar" style="width:48px;height:48px;border-radius:50%;background:var(--color-accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem;flex-shrink:0">??</div>
+          <div>
+            <div id="user-name" style="font-weight:700;font-size:1rem"></div>
+            <div id="user-email" style="font-size:0.85rem;color:var(--color-text-muted)"></div>
+          </div>
+        </div>
+        <div class="detail-grid" style="gap:0.75rem">
+          <div><div class="detail-item__label">Contact No.</div><div class="detail-item__value" id="user-contact"></div></div>
+          <div><div class="detail-item__label">Registered</div><div class="detail-item__value" id="user-regdate"></div></div>
+          <div><div class="detail-item__label">Address</div><div class="detail-item__value" id="user-address"></div></div>
+          <div><div class="detail-item__label">State</div><div class="detail-item__value" id="user-state"></div></div>
+          <div><div class="detail-item__label">Country</div><div class="detail-item__value" id="user-country"></div></div>
+          <div><div class="detail-item__label">Status</div><div class="detail-item__value"><span class="badge badge--active" id="user-status"></span></div></div>
+        </div>
+        <div style="margin-top:1.25rem">
+          <button class="btn btn--secondary btn--sm" onclick="closeModal('user-modal')">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/admin-shell.js"></script>
+  <script>
+    function openUserModal(name, email, contact, address, state, country, pin, regdate, status) {
+      var initials = name.split(" ").map(function (w) { return w[0]; }).slice(0,2).join("").toUpperCase();
+      document.getElementById("user-avatar").textContent = initials;
+      document.getElementById("user-name").textContent = name;
+      document.getElementById("user-email").textContent = email;
+      document.getElementById("user-contact").textContent = contact;
+      document.getElementById("user-regdate").textContent = regdate;
+      document.getElementById("user-address").textContent = address;
+      document.getElementById("user-state").textContent = state + " · " + pin;
+      document.getElementById("user-country").textContent = country;
+      document.getElementById("user-status").textContent = status;
+      openModal("user-modal");
+    }
+
+    setupSearch("tbl-search", "tbl-body");
+  </script>
 </body>
 </html>

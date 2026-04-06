@@ -1,53 +1,113 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CMS | Admin login</title>
-    <link rel="stylesheet" href="../assets/css/styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CMS · Admin Login</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
 </head>
-<body>
+<body class="page-auth">
 
-    <header class="site-header">
-        <nav class="site-nav" aria-label="Admin">
-            <a class="site-brand" href="index.html">CMS · Admin</a>
-            <ul>
-                <li><a href="../index.html">Back to portal</a></li>
-            </ul>
-        </nav>
-    </header>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Primary">
+      <a class="site-brand" href="../index.html">Complaint Management</a>
+      
+    </nav>
+  </header>
 
-    <main>
-        <section class="content-narrow">
-            <div>
-                <form method="post">
-                    <header>
-                        <h3>Sign In</h3>
-                    </header>
+  <main class="auth-page">
+    <section class="auth-panel content-narrow" aria-labelledby="admin-signin-heading">
+      <div class="auth-card">
+        <header class="auth-header">
+          <h1 class="auth-title" id="admin-signin-heading">Administrator</h1>
+          <p class="auth-lead">Sign in with your administrator credentials to manage complaints and settings.</p>
+        </header>
 
-                    <div>
-                        <div>
-                            <label for="username">Username</label>
-                            <input type="text" id="username" name="username" placeholder="Username">
-                        </div>
+        <div id="admin-login-alert" class="form-alert form-alert--error" style="display:none" role="alert"></div>
 
-                        <div>
-                            <label for="password">Password</label>
-                            <input type="password" id="password" name="password" placeholder="Password">
-                        </div>
-                    </div>
+        <div class="form-grid">
+          <div class="form-group" id="field-user">
+            <label for="admin-username">Username</label>
+            <input type="text" id="admin-username" name="username" autocomplete="username" required autofocus>
+            <span class="field-error" id="user-err"></span>
+          </div>
 
-                    <footer>
-                        <button type="submit" name="submit">Login</button>
-                    </footer>
-                </form>
+          <div class="form-group" id="field-pwd">
+            <label for="admin-password">Password</label>
+            <div class="input-password">
+              <input type="password" id="admin-password" name="password" autocomplete="current-password" required>
+              <button type="button" class="password-toggle" aria-pressed="false" aria-label="Show password">Show</button>
             </div>
-        </section>
-    </main>
+            <span class="field-error" id="pwd-err"></span>
+          </div>
 
-    <footer>
-        <p>&copy; 2026 All rights reserved.</p>
-    </footer>
+          <div>
+            <button class="btn btn--primary" style="width:100%" onclick="adminLogin()">Login</button>
+          </div>
+        </div>
 
+        <p class="auth-demo-hint" role="note">
+          Demo: username <strong>admin</strong> · password <strong>Admin123!</strong>
+        </p>
+
+        <p style="margin: 1.25rem 0 0; text-align: center; font-size: 0.875rem; color: var(--color-text-muted);">
+          Not an admin? <a href="../users/index.html">User login</a>
+        </p>
+        <a href="../index.html" class="btn btn--ghost-white" style="width:100%">← Back to Homepage</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">© 2026 Complaint Management System</footer>
+
+  <script>
+    // Password show/hide
+    document.querySelector(".password-toggle").addEventListener("click", function () {
+      var inp = document.getElementById("admin-password");
+      var show = inp.type === "password";
+      inp.type = show ? "text" : "password";
+      this.textContent = show ? "Hide" : "Show";
+      this.setAttribute("aria-pressed", show);
+    });
+
+    function adminLogin() {
+      var u = document.getElementById("admin-username").value.trim();
+      var p = document.getElementById("admin-password").value;
+      var alertEl = document.getElementById("admin-login-alert");
+
+      ["user-err","pwd-err"].forEach(function(id){ document.getElementById(id).textContent = ""; });
+      document.getElementById("field-user").classList.remove("field--invalid");
+      document.getElementById("field-pwd").classList.remove("field--invalid");
+      alertEl.style.display = "none";
+
+      var valid = true;
+      if (!u) {
+        document.getElementById("user-err").textContent = "Username is required.";
+        document.getElementById("field-user").classList.add("field--invalid");
+        valid = false;
+      }
+      if (!p) {
+        document.getElementById("pwd-err").textContent = "Password is required.";
+        document.getElementById("field-pwd").classList.add("field--invalid");
+        valid = false;
+      }
+      if (!valid) return;
+
+      if (u === "admin" && p === "Admin123!") {
+        try { sessionStorage.setItem("cms_admin_session_v1", "1"); } catch(e){}
+        window.location.href = "dashboard.html";
+      } else {
+        alertEl.textContent = "Invalid username or password. Please try again.";
+        alertEl.style.display = "block";
+        document.getElementById("field-user").classList.add("field--invalid");
+        document.getElementById("field-pwd").classList.add("field--invalid");
+      }
+    }
+
+    // Allow Enter key
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") adminLogin();
+    });
+  </script>
 </body>
 </html>

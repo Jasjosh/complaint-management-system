@@ -1,71 +1,230 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin | Category</title>
-    <link rel="stylesheet" href="../assets/css/styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CMS · Categories</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
 </head>
-<body>
+<body class="page-admin">
 
-    <header>
-        </header>
+  <header class="topbar">
+    <a class="topbar__brand" href="dashboard.html"><span class="topbar__brand-dot"></span>CMS · Admin</a>
+    <div class="topbar__right">
+      <div class="topbar__admin"><span>Administrator</span><div class="topbar__avatar">AD</div></div>
+      <button class="topbar__signout" id="signout-btn">Sign out</button>
+    </div>
+  </header>
 
-    <nav>
-        </nav>
+  <aside class="sidebar">
+    <span class="sidebar__section-label">Overview</span>
+    <a class="sidebar__link" href="dashboard.html">
+      <span class="sidebar__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></span>
+      <span>Dashboard</span>
+    </a>
+    <span class="sidebar__section-label">Complaints</span>
+    <a class="sidebar__link" href="notprocess-complaint.html">
+      <span class="sidebar__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="7"/><line x1="8" y1="5" x2="8" y2="8"/><circle cx="8" cy="11" r="0.5" fill="currentColor"/></svg></span>
+      <span>New</span><span class="sidebar__badge">3</span>
+    </a>
+    <a class="sidebar__link" href="inprocess-complaint.html">
+      <span class="sidebar__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,8 6,12 14,4"/></svg></span>
+      <span>In Process</span>
+    </a>
+    <a class="sidebar__link" href="closed-complaint.html">
+      <span class="sidebar__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="12" height="12" rx="2"/><polyline points="5,8 7,10 11,6"/></svg></span>
+      <span>Closed</span>
+    </a>
+    <span class="sidebar__section-label">Manage</span>
+    <a class="sidebar__link active" href="category.html">
+      <span class="sidebar__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="1" y="9" width="6" height="6" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="12" y1="9" x2="12" y2="15"/></svg></span>
+      <span>Categories</span>
+    </a>
+    <a class="sidebar__link" href="manage-users.html">
+      <span class="sidebar__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="3"/><path d="M1 14c0-3 2.5-5 5-5s5 2 5 5"/></svg></span>
+      <span>Users</span>
+    </a>
+    <span class="sidebar__section-label">Account</span>
+    <a class="sidebar__link" href="change-password.html">
+      <span class="sidebar__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="10" height="8" rx="1"/><path d="M5 7V5a3 3 0 016 0v2"/></svg></span>
+      <span>Change Password</span>
+    </a>
+  </aside>
 
-    <main>
-        <section>
-            <h3>Category</h3>
-            <form name="Category" method="post">
-                <div>
-                    <label>Category Name</label>
-                    <input type="text" name="category">
-                </div>
+  <main class="page-area">
+    <div class="page-header">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="dashboard.html">Dashboard</a>
+        <span class="breadcrumb__sep">›</span>
+        <span class="breadcrumb__current">Categories</span>
+      </nav>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+        <div>
+          <h1 class="page-title">Categories</h1>
+          <p class="page-subtitle">Manage complaint categories and their descriptions.</p>
+        </div>
+        <button class="btn btn--primary" onclick="openAddPanel()">+ Add Category</button>
+      </div>
+    </div>
 
-                <div>
-                    <label>Description</label>
-                    <textarea name="description" rows="5"></textarea>
-                </div>
+    <div class="panel">
+      <div class="panel__header">
+        <h2 class="panel__title">Manage Categories</h2>
+        <span class="panel__count" id="row-count">3 records</span>
+      </div>
+      <div class="panel__toolbar">
+        <div class="search-wrap">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="6.5" cy="6.5" r="4.5"/><line x1="10.5" y1="10.5" x2="14" y2="14"/></svg>
+          <input class="search-input" id="tbl-search" type="search" placeholder="Search categories…" aria-label="Search">
+        </div>
+      </div>
+      <table class="data-table" aria-label="Categories">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Category Name</th>
+            <th>Description</th>
+            <th>Creation Date</th>
+            <th>Last Updated</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="tbl-body">
+          <tr data-id="1">
+            <td class="col-id">1</td>
+            <td><strong>Technical</strong></td>
+            <td class="text-muted text-sm">Hardware and software-related complaints</td>
+            <td class="col-date">2023-01-01</td>
+            <td class="col-date">2023-06-15</td>
+            <td class="col-actions">
+              <button class="btn btn--ghost btn--sm" onclick="openEditPanel(1,'Technical','Hardware and software-related complaints')">Edit</button>
+              <button class="btn btn--danger btn--sm" onclick="confirmDelete(1,'Technical')">Delete</button>
+            </td>
+          </tr>
+          <tr data-id="2">
+            <td class="col-id">2</td>
+            <td><strong>Billing</strong></td>
+            <td class="text-muted text-sm">Payment and invoice complaints</td>
+            <td class="col-date">2023-01-02</td>
+            <td class="col-date">2024-02-10</td>
+            <td class="col-actions">
+              <button class="btn btn--ghost btn--sm" onclick="openEditPanel(2,'Billing','Payment and invoice complaints')">Edit</button>
+              <button class="btn btn--danger btn--sm" onclick="confirmDelete(2,'Billing')">Delete</button>
+            </td>
+          </tr>
+          <tr data-id="3">
+            <td class="col-id">3</td>
+            <td><strong>General</strong></td>
+            <td class="text-muted text-sm">General and miscellaneous complaints</td>
+            <td class="col-date">2023-01-03</td>
+            <td class="col-date">2023-09-22</td>
+            <td class="col-actions">
+              <button class="btn btn--ghost btn--sm" onclick="openEditPanel(3,'General','General and miscellaneous complaints')">Edit</button>
+              <button class="btn btn--danger btn--sm" onclick="confirmDelete(3,'General')">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
 
-                <div>
-                    <button type="submit">Create</button>
-                </div>
-            </form>
-        </section>
+  <footer class="site-footer">© 2026 Complaint Management System</footer>
+  <div id="toast-stack" class="toast-stack"></div>
 
-        <section>
-            <h3>Manage Categories</h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th>#</th>
-                        <th>Category</th>
-                        <th>Description</th>
-                        <th>Creation date</th>
-                        <th>Last Updated</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>1</td>
-                        <td>Example Category</td>
-                        <td>Example Description</td>
-                        <td>2023-01-01</td>
-                        <td>2023-01-02</td>
-                        <td>
-                            <a href="#">Edit</a>
-                            <a href="#">Delete</a>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
-    </main>
+  <!-- Panel overlay -->
+  <div class="panel-overlay" id="panel-overlay"></div>
 
-    <footer>
-        </footer>
+  <!-- Add/Edit Slide Panel -->
+  <div class="slide-panel" id="cat-panel" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+    <div class="slide-panel__header">
+      <h2 class="slide-panel__title" id="panel-title">Add Category</h2>
+      <button class="slide-panel__close" onclick="closePanel('cat-panel')" aria-label="Close">×</button>
+    </div>
+    <div class="slide-panel__body">
+      <input type="hidden" id="edit-id" value="">
+      <div class="form-group" style="margin-bottom:1rem">
+        <label for="cat-name">Category Name <span style="color:var(--color-danger)">*</span></label>
+        <input type="text" id="cat-name" placeholder="e.g. Technical" required>
+        <span class="field-error" id="cat-name-err"></span>
+      </div>
+      <div class="form-group">
+        <label for="cat-desc">Description</label>
+        <textarea id="cat-desc" rows="5" placeholder="Brief description of this category…"></textarea>
+      </div>
+    </div>
+    <div class="slide-panel__footer">
+      <button class="btn btn--primary" id="panel-save-btn" onclick="saveCategory()">Create Category</button>
+      <button class="btn btn--secondary" onclick="closePanel('cat-panel')">Cancel</button>
+    </div>
+  </div>
 
+  <!-- Confirm Delete Modal -->
+  <div class="modal-overlay" id="delete-modal" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+    <div class="modal confirm-modal">
+      <div class="modal__header">
+        <h2 class="modal__title" id="delete-modal-title">Confirm Delete</h2>
+        <button class="modal__close" onclick="closeModal('delete-modal')" aria-label="Close">×</button>
+      </div>
+      <div class="modal__body">
+        <div class="confirm-modal__icon">🗑️</div>
+        <p class="confirm-modal__msg">Are you sure you want to delete <strong id="delete-name"></strong>? This cannot be undone.</p>
+        <div class="confirm-modal__actions">
+          <button class="btn btn--danger" onclick="doDelete()">Yes, Delete</button>
+          <button class="btn btn--secondary" onclick="closeModal('delete-modal')">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/admin-shell.js"></script>
+  <script>
+    var pendingDeleteId = null;
+
+    function openAddPanel() {
+      document.getElementById("panel-title").textContent = "Add Category";
+      document.getElementById("panel-save-btn").textContent = "Create Category";
+      document.getElementById("edit-id").value = "";
+      document.getElementById("cat-name").value = "";
+      document.getElementById("cat-desc").value = "";
+      document.getElementById("cat-name-err").textContent = "";
+      openPanel("cat-panel");
+    }
+
+    function openEditPanel(id, name, desc) {
+      document.getElementById("panel-title").textContent = "Edit Category";
+      document.getElementById("panel-save-btn").textContent = "Update Category";
+      document.getElementById("edit-id").value = id;
+      document.getElementById("cat-name").value = name;
+      document.getElementById("cat-desc").value = desc;
+      document.getElementById("cat-name-err").textContent = "";
+      openPanel("cat-panel");
+    }
+
+    function saveCategory() {
+      var name = document.getElementById("cat-name").value.trim();
+      var errEl = document.getElementById("cat-name-err");
+      if (!name) { errEl.textContent = "Category name is required."; return; }
+      errEl.textContent = "";
+      var isEdit = !!document.getElementById("edit-id").value;
+      closePanel("cat-panel");
+      showToast(isEdit ? "Category updated successfully." : "Category created successfully.", "success");
+    }
+
+    function confirmDelete(id, name) {
+      pendingDeleteId = id;
+      document.getElementById("delete-name").textContent = name;
+      openModal("delete-modal");
+    }
+
+    function doDelete() {
+      var row = document.querySelector("tr[data-id='" + pendingDeleteId + "']");
+      if (row) row.remove();
+      closeModal("delete-modal");
+      showToast("Category deleted.", "info");
+      pendingDeleteId = null;
+    }
+
+    setupSearch("tbl-search", "tbl-body");
+  </script>
 </body>
 </html>

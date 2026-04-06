@@ -1,77 +1,179 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CMS | User Profile</title>
-    <link rel="stylesheet" href="../assets/css/styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CMS · My Profile</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
 </head>
+<body class="page-user">
 
-<body>
+  <script src="../assets/js/session-user.js"></script>
 
-    <header>
-        </header>
+  <header class="topbar">
+    <a class="topbar__brand" href="dashboard.html"><span class="topbar__brand-dot"></span>CMS · Portal</a>
+    <div class="topbar__right">
+      <div class="topbar__admin"><span id="topbar-name">User</span><div class="topbar__avatar" id="topbar-avatar">U</div></div>
+      <button class="topbar__signout" id="signout-btn">Sign out</button>
+    </div>
+  </header>
 
-    <aside>
-        </aside>
+  <aside class="sidebar">
+    <span class="sidebar__section-label">Menu</span>
+    <a class="sidebar__link" href="dashboard.html">
+      <span class="sidebar__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></span>
+      <span>Dashboard</span>
+    </a>
+    <a class="sidebar__link" href="register-complaint.html">
+      <span class="sidebar__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="7"/><line x1="8" y1="5" x2="8" y2="11"/><line x1="5" y1="8" x2="11" y2="8"/></svg></span>
+      <span>File Complaint</span>
+    </a>
+    <a class="sidebar__link" href="complaint-history.html">
+      <span class="sidebar__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8a7 7 0 1014 0H1z"/><polyline points="8,4 8,8 10,10"/></svg></span>
+      <span>My Complaints</span>
+    </a>
+    <span class="sidebar__section-label">Account</span>
+    <a class="sidebar__link active" href="profile.html">
+      <span class="sidebar__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="6" r="3"/><path d="M2 14c0-3.5 2.5-6 6-6s6 2.5 6 6"/></svg></span>
+      <span>My Profile</span>
+    </a>
+    <a class="sidebar__link" href="change-password.html">
+      <span class="sidebar__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="10" height="8" rx="1"/><path d="M5 7V5a3 3 0 016 0v2"/></svg></span>
+      <span>Change Password</span>
+    </a>
+  </aside>
 
-    <main>
-        <section>
-            <h3>Profile Info</h3>
-            
-            <section>
-                <h4>User Profile</h4>
-                <p>Last Updated at: </p>
+  <main class="page-area">
+    <div class="page-header">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="dashboard.html">Dashboard</a>
+        <span class="breadcrumb__sep">›</span>
+        <span class="breadcrumb__current">My Profile</span>
+      </nav>
+      <h1 class="page-title">My Profile</h1>
+      <p class="page-subtitle" id="last-updated">Keep your details up to date.</p>
+    </div>
 
-                <form method="post" name="profile">
-                    
-                    <div>
-                        <label>Full Name</label>
-                        <input type="text" name="fullname" required>
-                        
-                        <label>User Email</label>
-                        <input type="email" name="useremail" readonly>
-                    </div>
+    <div class="panel" style="max-width:680px">
+      <!-- Avatar header -->
+      <div class="profile-avatar-block">
+        <div class="profile-avatar" id="profile-avatar-large">JD</div>
+        <div>
+          <p class="profile-name" id="profile-name-display">John Doe</p>
+          <p class="profile-email" id="profile-email-display">user@example.com</p>
+        </div>
+      </div>
 
-                    <div>
-                        <label>Contact</label>
-                        <input type="text" name="contactno" required>
-                        
-                        <label>Address</label>
-                        <textarea name="address" required></textarea>
-                    </div>
+      <div style="padding:1.5rem">
+        <div id="profile-alert" class="form-alert form-alert--error" style="display:none;margin-bottom:1.25rem" role="alert"></div>
 
-                    <div>
-                        <label>State</label>
-                        <select name="state" required>
-                            <option value="">Select State</option>
-                            </select>
-                        
-                        <label>Country</label>
-                        <input type="text" name="country" required>
-                    </div>
+        <form id="profile-form" method="post" novalidate>
+          <div class="form-grid form-grid--2" style="margin-bottom:1rem">
+            <div class="form-group">
+              <label for="fullname">Full Name <span style="color:var(--color-danger)">*</span></label>
+              <input type="text" id="fullname" name="fullname" value="John Doe" required>
+              <span class="field-error" id="fullname-err"></span>
+            </div>
+            <div class="form-group">
+              <label for="useremail">Email</label>
+              <input type="email" id="useremail" name="useremail" value="user@example.com" readonly style="opacity:0.65;cursor:not-allowed">
+              <p style="font-size:0.75rem;color:var(--color-text-muted);margin:0.3rem 0 0">Email cannot be changed.</p>
+            </div>
+            <div class="form-group">
+              <label for="contactno">Contact No. <span style="color:var(--color-danger)">*</span></label>
+              <input type="tel" id="contactno" name="contactno" value="1234567890" required>
+              <span class="field-error" id="contact-err"></span>
+            </div>
+            <div class="form-group">
+              <label for="country">Country <span style="color:var(--color-danger)">*</span></label>
+              <input type="text" id="country" name="country" value="Philippines" required>
+            </div>
+            <div class="form-group form-group--span2">
+              <label for="address">Address <span style="color:var(--color-danger)">*</span></label>
+              <textarea id="address" name="address" rows="2" required>123 Example Street, Quezon City</textarea>
+            </div>
+            <div class="form-group">
+              <label for="state">State / Province <span style="color:var(--color-danger)">*</span></label>
+              <select id="state" name="state" required>
+                <option value="">Select state</option>
+                <option selected>Metro Manila</option>
+                <option>Cebu</option>
+                <option>Davao</option>
+                <option>Laguna</option>
+                <option>Batangas</option>
+                <option>Pampanga</option>
+                <option>Cavite</option>
+                <option>Rizal</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="pincode">Postal Code <span style="color:var(--color-danger)">*</span></label>
+              <input type="text" id="pincode" name="pincode" maxlength="6" value="1100" required>
+            </div>
+            <div class="form-group">
+              <label>Registration Date</label>
+              <input type="text" value="2026-04-02" readonly style="opacity:0.65;cursor:not-allowed">
+            </div>
+          </div>
 
-                    <div>
-                        <label>Pincode</label>
-                        <input type="text" name="pincode" maxlength="6" required>
-                        
-                        <label>Reg Date</label>
-                        <input type="text" name="regdate" readonly>
-                    </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary">Save Changes</button>
+            <a class="btn btn--secondary" href="dashboard.html">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
 
-                    <br>
+  <footer class="site-footer">© 2026 Complaint Management System</footer>
+  <div id="toast-stack" class="toast-stack"></div>
 
-                    <div>
-                        <button type="submit" name="submit">Submit</button>
-                    </div>
+  <script src="../assets/js/user-shell.js"></script>
+  <script>
+    (function () {
+      try {
+        var s = JSON.parse(sessionStorage.getItem("cms_user_session_v1") || "{}");
+        var name = s.name || "User";
+        var email = s.email || "user@example.com";
+        document.getElementById("topbar-name").textContent = name;
+        var initials = name.split(" ").map(function(w){return w[0];}).slice(0,2).join("").toUpperCase();
+        document.getElementById("topbar-avatar").textContent = initials;
+        document.getElementById("profile-avatar-large").textContent = initials;
+        document.getElementById("profile-name-display").textContent = name;
+        document.getElementById("profile-email-display").textContent = email;
+        document.getElementById("fullname").value = name;
+        document.getElementById("useremail").value = email;
+      } catch(e){}
+    })();
 
-                </form>
-            </section>
-        </section>
-    </main>
+    document.getElementById("profile-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = document.getElementById("fullname").value.trim();
+      var contact = document.getElementById("contactno").value.trim();
+      var nameErr = document.getElementById("fullname-err");
+      var contactErr = document.getElementById("contact-err");
+      nameErr.textContent = "";
+      contactErr.textContent = "";
 
-    <footer>
-        </footer>
+      var valid = true;
+      if (!name) { nameErr.textContent = "Full name is required."; valid = false; }
+      if (!contact) { contactErr.textContent = "Contact number is required."; valid = false; }
+      if (!valid) return;
 
+      try {
+        var s = JSON.parse(sessionStorage.getItem("cms_user_session_v1") || "{}");
+        s.name = name;
+        sessionStorage.setItem("cms_user_session_v1", JSON.stringify(s));
+        document.getElementById("profile-name-display").textContent = name;
+        var initials = name.split(" ").map(function(w){return w[0];}).slice(0,2).join("").toUpperCase();
+        document.getElementById("topbar-avatar").textContent = initials;
+        document.getElementById("profile-avatar-large").textContent = initials;
+        document.getElementById("topbar-name").textContent = name;
+      } catch(err){}
+
+      document.getElementById("last-updated").textContent = "Last updated: " + new Date().toLocaleDateString();
+      showToast("Profile updated successfully.", "success");
+    });
+  </script>
 </body>
 </html>
